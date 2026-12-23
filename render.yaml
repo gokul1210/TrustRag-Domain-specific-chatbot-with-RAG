@@ -1,0 +1,33 @@
+services:
+  - type: web
+    name: trustrag
+    runtime: python
+    plan: starter
+    healthCheckPath: /health
+    buildCommand: pip install -r requirements.txt && (cd frontend && npm ci && npm run build)
+    startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips=*
+    disk:
+      name: trustrag-data
+      mountPath: /var/data
+      sizeGB: 5
+    envVars:
+      - key: TRUSTRAG_ENV
+        value: production
+      - key: TRUSTRAG_DATA_DIR
+        value: /var/data
+      - key: TRUSTRAG_JWT_SECRET
+        generateValue: true
+      - key: TRUSTRAG_COOKIE_SECURE
+        value: auto
+      - key: TRUSTRAG_COOKIE_SAMESITE
+        value: lax
+      - key: LLM_MODEL
+        value: llama3.2
+      - key: EMBED_MODEL
+        value: nomic-embed-text
+      - key: OLLAMA_URL
+        sync: false
+      - key: OLLAMA_API_KEY
+        sync: false
+      - key: TRUSTRAG_CORS_ORIGINS
+        sync: false

@@ -1,0 +1,4 @@
+question,doc,page,relevant_passages,reference
+What is Reciprocal Rank Fusion used for?,Paper_of_Trustrag.pdf,4,Paper_of_Trustrag.pdf:3;Paper_of_Trustrag.pdf:4,Reciprocal Rank Fusion combines candidate lists from BM25 keyword retrieval and dense vector retrieval into a merged ranking.
+Which file types does the ingestion module accept?,Paper_of_Trustrag.pdf,3,Paper_of_Trustrag.pdf:3,The ingestion module accepts PDF DOCX and TXT files and applies OCR when a PDF contains scanned images.
+Which metrics can be used for evaluation?,Paper_of_Trustrag.pdf,5,Paper_of_Trustrag.pdf:5,Evaluation uses Precision@K Recall@K Mean Reciprocal Rank context precision context recall answer relevance and faithfulness.

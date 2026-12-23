@@ -1,0 +1,104 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #ffffff;
+  --sidebar: #f8f9fb;
+  --panel: #ffffff;
+  --bg-soft: #f4f4f5;
+  --border: #e4e4e7;
+  --text: #18181b;
+  --text-muted: #71717a;
+}
+
+.dark {
+  --bg: #09090b;
+  --sidebar: #111113;
+  --panel: #111113;
+  --bg-soft: #18181b;
+  --border: #27272a;
+  --text: #f4f4f5;
+  --text-muted: #a1a1aa;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply font-sans bg-white text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100 antialiased;
+  }
+}
+
+@layer components {
+  .panel {
+    @apply rounded-2xl border border-zinc-200/90 bg-white shadow-[0_1px_2px_rgba(0,0,0,0.03)] dark:border-zinc-800/90 dark:bg-zinc-900/70;
+  }
+
+  .input-field {
+    @apply w-full rounded-xl border border-zinc-200 bg-white px-3 py-2 text-sm text-zinc-900 placeholder:text-zinc-400 transition-colors focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/15 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 dark:placeholder:text-zinc-500;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-xl bg-zinc-900 px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-indigo-600 disabled:cursor-not-allowed disabled:opacity-45 dark:bg-indigo-600 dark:hover:bg-indigo-500;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-xl border border-zinc-200 bg-white px-3 py-2 text-xs font-medium text-zinc-700 transition-colors hover:bg-zinc-50 hover:text-zinc-950 disabled:cursor-not-allowed disabled:opacity-45 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-zinc-100;
+  }
+
+  .skeleton {
+    @apply animate-pulse rounded-lg bg-zinc-200/70 dark:bg-zinc-800/70;
+  }
+}
+
+/* Minimal custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply rounded-full bg-zinc-300/70 hover:bg-zinc-400/80 dark:bg-zinc-700/70 dark:hover:bg-zinc-600/80;
+}
+
+.markdown-body pre {
+  @apply m-0 rounded-xl bg-zinc-950 text-zinc-100 p-4 pt-9 overflow-x-auto text-xs sm:text-[13px] leading-relaxed border border-zinc-800/80;
+}
+
+.markdown-body code:not(pre code) {
+  @apply px-1.5 py-0.5 rounded-md bg-zinc-100 dark:bg-zinc-800/90 text-indigo-700 dark:text-indigo-300 text-[0.86em] font-mono;
+}
+
+.markdown-body table {
+  @apply w-full border-collapse my-3 text-sm;
+}
+
+.markdown-body th,
+.markdown-body td {
+  @apply border border-zinc-200 dark:border-zinc-800 px-3 py-2 text-left;
+}
+
+.markdown-body th {
+  @apply bg-zinc-50 dark:bg-zinc-900 font-semibold;
+}
+
+.markdown-body ul {
+  @apply list-disc pl-5 my-2 space-y-1;
+}
+
+.markdown-body ol {
+  @apply list-decimal pl-5 my-2 space-y-1;
+}
+
+.markdown-body p + p {
+  @apply mt-3;
+}
